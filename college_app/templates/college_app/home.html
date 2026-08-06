@@ -29,6 +29,7 @@
             padding: 0;
             min-height: 100vh;
             background-color: #f2dd99;
+            overflow-x: hidden;
         }
 
         /* 🏷️ Header Branding Section Modernization */
@@ -170,8 +171,9 @@
         .download-btn-link {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
             color: #ff5722 !important; font-weight: 700; font-size: 12.5px; text-decoration: none !important;
-            padding: 8px 16px; border-radius: 8px; background: rgba(255, 87, 34, 0.07);
-            border: 1px solid rgba(255, 87, 34, 0.15); transition: all 0.2s ease; white-space: nowrap;
+padding: 8px 16px; border-radius: 8px; background: rgba(255, 87, 34, 0.07);
+            border: 1px solid rgba(255, 87, 34, 0.15); transition: all 0.2s ease;
+            white-space: normal; min-width: 0; max-width: 100%; text-align: center;
         }
         .download-btn-link:hover { background: #ff5722 !important; color: #ffffff !important; border-color: #ff5722; transform: translateY(-1px); }
         
@@ -222,16 +224,24 @@
             100% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.35)); }
         }
 
-        /* Layout Grids */
-        .layout-3-columns, .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; align-items: start; width: 100%; box-sizing: border-box; }
-        .layout-2-columns, .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; width: 100%; box-sizing: border-box; }
-        .portal-column { display: flex; flex-direction: column; gap: 12px; width: 100%; box-sizing: border-box; }
+/* Layout Grids */
+        .layout-3-columns, .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; align-items: start; width: 100%; box-sizing: border-box; }
+        .layout-2-columns, .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; width: 100%; box-sizing: border-box; }
+        .portal-column { display: flex; flex-direction: column; gap: 12px; width: 100%; box-sizing: border-box; min-width: 0; }
         #admission .admission-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         #admission .admission-top-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: start; }
         #admission .admission-downloads-box { display: grid; gap: 14px; }
 
-        @media(max-width: 950px) { 
+@media(max-width: 950px) { 
             .grid-2, .grid-3, .layout-3-columns, .layout-2-columns, #admission .admission-doc-grid, #admission .admission-top-grid { grid-template-columns: 1fr; } 
+        }
+
+        /* Mobile only: force the BE & MCA admission document cards to stack
+           vertically so the second card never overflows off the right edge.
+           Uses !important because the cards use an inline grid-template-columns. */
+        @media (max-width: 900px) {
+            #admission .admission-doc-grid { grid-template-columns: 1fr !important; max-width: 100%; }
+            #admission .admission-doc-grid > div { min-width: 0; }
         }
 
         /* Main Content Visibility */
@@ -259,7 +269,7 @@
         .schedule-image-container:hover .schedule-hover-overlay { opacity: 1 !important; }
 
         /* Fixed Header Banner */
-        .hero-header-banner { width: 100%; min-height: 280px; background: url("{% static 'images/campus.jpg' %}") no-repeat center center; background-size: cover; position: relative; border-bottom: 4px solid #FF6600; box-shadow: 0 4px 20px rgba(0,0,0,0.15); overflow: hidden; }
+        .hero-header-banner { width: 100%; min-height: 280px; background: url("{% static 'images/campus.jpg' %}") no-repeat center center; background-size: cover; position: relative; border-bottom: 4px solid #FF6600; box-shadow: 0 4px 20px rgba(0,0,0,0.15); overflow: hidden; display: block; }
         .hero-header-banner::before {
             content: "";
             position: absolute;
@@ -267,7 +277,7 @@
             background: linear-gradient(90deg, rgba(2, 6, 23, 0.7) 0%, rgba(2, 6, 23, 0.38) 50%, rgba(2, 6, 23, 0.58) 100%);
             pointer-events: none;
         }
-        .banner-blur-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; backdrop-filter: blur(10px) brightness(0.72); background: rgba(2, 6, 23, 0.28); display: flex; align-items: center; padding: 30px 5%; gap: 35px; z-index: 1; }
+        .banner-blur-overlay { position: relative; min-height: inherit; backdrop-filter: blur(10px) brightness(0.72); background: rgba(2, 6, 23, 0.28); display: flex; align-items: center; padding: 30px 5%; gap: 35px; z-index: 1; }
         .brand-logo-frame { background: transparent; border: none; padding: 0; width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
         .brand-logo-frame img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0px 4px 12px rgba(0,0,0,0.5)); }
         .brand-logo-frame img { cursor: pointer; }
@@ -314,7 +324,165 @@
         .h-tab-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.04); }
         .h-tab-btn.active { background: #ff6600; color: #fff; box-shadow: 0 8px 20px rgba(255,102,0,0.18); }
 
-        @media(max-width: 900px) { .horizontal-tabs-wrap { display: none; } }
+@media(max-width: 900px) { .horizontal-tabs { display: none; } }
+
+        /* ==========================================================================
+           🍔 LEFT SIDE HAMBURGER MENU & SIDEBAR NAVIGATION
+           ========================================================================== */
+        /* Fixed hamburger toggle button pinned to the left edge */
+.side-menu-toggle {
+            display: none; /* hidden on desktop — only shown on mobile below */
+            position: fixed;
+            top: 20px;
+            left: 18px;
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0B3C5D 0%, #26619C 100%);
+            border: 2px solid rgba(255,255,255,0.25);
+            box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+            color: #ffffff;
+            cursor: pointer;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            z-index: 120000;
+            transition: all 0.25s ease;
+        }
+        .side-menu-toggle:hover { transform: scale(1.06); background: #FF6600; }
+        .side-menu-toggle .bar {
+            width: 24px;
+            height: 3px;
+            border-radius: 3px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+        }
+        /* Transform the 3 lines into an X when sidebar is open */
+        body.side-menu-open .side-menu-toggle .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        body.side-menu-open .side-menu-toggle .bar:nth-child(2) { opacity: 0; }
+        body.side-menu-open .side-menu-toggle .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        body.side-menu-open .side-menu-toggle { background: #FF6600; }
+
+        /* Sidebar drawer sliding in from the left */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 300px;
+            max-width: 85vw;
+            background: linear-gradient(180deg, rgba(7, 30, 60, 0.98) 0%, rgba(11, 60, 93, 0.98) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-right: 3px solid #FF6600;
+            box-shadow: 12px 0 40px rgba(2, 6, 23, 0.45);
+            z-index: 119999;
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 0;
+            overflow-y: auto;
+        }
+        body.side-menu-open .side-menu { transform: translateX(0); }
+
+/* Sidebar header / brand */
+        .side-menu-header {
+            padding: 0 22px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.18);
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .side-menu-header .side-menu-logo {
+            display: block;
+            width: 120px;
+            height: auto;
+            margin: 0 auto 10px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .side-menu-close {
+            position: absolute;
+            top: 0;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .side-menu-close:hover {
+            background: #FF6600;
+            border-color: #FF6600;
+            transform: scale(1.08);
+        }
+        .side-menu-header .side-menu-sub {
+            color: #CBD5E1;
+            font-size: 11px;
+            margin-top: 4px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* Sidebar nav items */
+        .side-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 22px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            background: none;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            border-left: 4px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .side-menu-item:hover { background: rgba(255,255,255,0.08); border-left-color: #FF6600; transform: translateX(4px); }
+        .side-menu-item.active { background: rgba(255,102,0,0.18); border-left-color: #FF6600; }
+        .side-menu-item .side-menu-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+
+        /* Semi-transparent overlay backdrop behind sidebar */
+        .side-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.55);
+            z-index: 119998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        body.side-menu-open .side-menu-overlay { opacity: 1; visibility: visible; }
+
+        /* Push the main content to the right when menu is open (optional) */
+        body.side-menu-open .main-portal-content { margin-left: 160px; }
+
+/* Desktop (above 900px): sidebar & hamburger are completely hidden —
+           PC users only see the horizontal top tabs and never the mobile menu bar. */
+        .side-menu, .side-menu-overlay { display: none; }
+
+        /* Mobile (max 900px): hamburger + slide-in sidebar become active,
+           just like the horizontal tab bar which hides below this width. */
+        @media (max-width: 900px) {
+            .side-menu-toggle { display: flex; top: 14px; left: 12px; width: 46px; height: 46px; }
+            .side-menu, .side-menu-overlay { display: flex; }
+            body.side-menu-open .main-portal-content { margin-left: 0; }
+        }
 
         .main-portal-content { margin-left: 0; transition: margin-left 0.3s ease; }
         .tab-content {
@@ -325,10 +493,10 @@
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 32px;
             box-shadow: 0 34px 90px rgba(6, 27, 64, 0.24);
-            backdrop-filter: blur(18px);
+backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
         .tab-content::before {
             content: "";
@@ -697,9 +865,230 @@
         footer a:hover {
             color: #FF6600 !important;
         }
+
+        @media (max-width: 900px) {
+            body {
+                overflow-x: hidden;
+            }
+            .hero-header-banner {
+                min-height: auto;
+            }
+.banner-blur-overlay {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                justify-content: center;
+                padding: 20px 16px 24px;
+                gap: 16px;
+                min-height: 100%;
+            }
+            .brand-logo-frame {
+                width: 110px;
+                height: 110px;
+                margin-bottom: 4px;
+            }
+            .banner-college-title {
+                font-size: clamp(22px, 5vw, 30px);
+                word-break: break-word;
+            }
+            .banner-tagline,
+            .banner-institutional-details {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+            .banner-text-block {
+                width: 100%;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .banner-institutional-details {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .horizontal-tabs {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 10px;
+            }
+            .h-tab-btn {
+                flex: 1 1 calc(50% - 8px);
+                min-height: 44px;
+                padding: 10px 12px;
+                font-size: 12px;
+                border-radius: 999px;
+            }
+            .tab-content {
+                padding: 18px 14px;
+                border-radius: 22px;
+            }
+            .card,
+            .panel-box,
+            .portal-column > div {
+                padding: 18px !important;
+                border-radius: 16px !important;
+            }
+            .section-title-bar,
+            .card-title {
+                font-size: 14px;
+                padding: 12px 14px;
+            }
+            .home-stat-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .home-accordion-head {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+            .home-accordion-body {
+                padding: 0 16px 16px;
+            }
+            .faculty-grid-internal {
+                grid-template-columns: 1fr;
+            }
+            .faculty-info-node.principal-accent {
+                grid-column: span 1;
+            }
+            .topper-row,
+            .event-node-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .interactive-photo-card img {
+                height: 140px;
+            }
+            .infra-gallery-matrix {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            img,
+            video,
+            iframe,
+            table {
+                max-width: 100%;
+            }
+            .download-btn-link,
+            .btn-link {
+                width: 100%;
+                justify-content: center;
+            }
+            .portal-redirect-btn {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            th,
+            td {
+                white-space: nowrap;
+            }
+            .bullet-list li {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-blur-overlay {
+                padding: 16px 12px 20px;
+            }
+            .brand-logo-frame {
+                width: 96px;
+                height: 96px;
+            }
+            .banner-college-title {
+                font-size: 20px;
+            }
+            .banner-tagline,
+            .banner-institutional-details {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+            .h-tab-btn {
+                flex-basis: 100%;
+            }
+            .tab-content {
+                padding: 16px 12px;
+                border-radius: 18px;
+            }
+            .card,
+            .panel-box,
+            .portal-column > div {
+                padding: 14px !important;
+            }
+            .section-title-bar,
+            .card-title {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            .home-accordion-head {
+                font-size: 13px;
+            }
+            .interactive-photo-card img {
+                height: 120px;
+            }
+            .infra-gallery-matrix {
+                grid-template-columns: 1fr;
+            }
+            .download-btn-link,
+            .btn-link {
+                padding: 10px 14px;
+                font-size: 13px;
+            }
+            .banner-institutional-details {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
     </style>
 </head>
 <body class="splash-active">
+
+    <!-- 🍔 Left Side Hamburger Menu & Sidebar Navigation -->
+    <button class="side-menu-toggle" id="sideMenuToggle" onclick="toggleSideMenu()" aria-label="Toggle navigation menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <div class="side-menu-overlay" id="sideMenuOverlay" onclick="closeSideMenu()"></div>
+
+<nav class="side-menu" id="sideMenu" aria-label="Sidebar navigation">
+        <div class="side-menu-header">
+            <img src="{% static 'images/logo.png' %}" alt="TSDCEM logo" class="side-menu-logo">
+            <div class="side-menu-sub">Thakur Shree DPS College of Engineering &amp; Management</div>
+        </div>
+        <button class="side-menu-item active" data-tab="home" onclick="sideMenuTab(event, 'home');">
+            <span class="side-menu-icon">🏠</span> Home
+        </button>
+        <button class="side-menu-item" data-tab="admission" onclick="sideMenuTab(event, 'admission');">
+            <span class="side-menu-icon">📄</span> Admission Process
+        </button>
+        <button class="side-menu-item" data-tab="departments" onclick="sideMenuTab(event, 'departments');">
+            <span class="side-menu-icon">🏛️</span> Departments
+        </button>
+        <button class="side-menu-item" data-tab="infrastructure" onclick="sideMenuTab(event, 'infrastructure');">
+            <span class="side-menu-icon">🏗️</span> Infrastructure
+        </button>
+        <button class="side-menu-item" data-tab="examination" onclick="sideMenuTab(event, 'examination');">
+            <span class="side-menu-icon">📝</span> Examination Guidance
+        </button>
+        <button class="side-menu-item" data-tab="events" onclick="sideMenuTab(event, 'events');">
+            <span class="side-menu-icon">🎉</span> College Events
+        </button>
+        <button class="side-menu-item" data-tab="career" onclick="sideMenuTab(event, 'career');">
+            <span class="side-menu-icon">🚀</span> Career Guidance
+        </button>
+        <button class="side-menu-item" data-tab="reviews" onclick="sideMenuTab(event, 'reviews');">
+            <span class="side-menu-icon">⭐</span> Student Reviews
+        </button>
+    </nav>
 
     <div class="landing-splash-overlay" id="landingSplash" role="dialog" aria-modal="true" aria-label="Loading logo">
         <img src="{% static 'images/logo.png' %}" alt="TSDCEM logo" class="landing-splash-logo" id="landingSplashLogo" onclick="openEntryVideoModal()">
@@ -1102,7 +1491,7 @@
                             <div style="padding: 12px; background: transparent;">
                                 <div style="font-weight:800; margin-bottom:8px; color:#0B3C5D;">Bachelor of Engineering</div>
                                 <div style="display:flex; flex-direction:column; gap:8px;">
-                                    <a href="{% static 'docs/fees_be.pdf' %}" class="download-btn-link" style="justify-content:space-between;">📄 Fee Structure 2026-27 <span style="font-size:14px;">⬇️</span></a>
+                                    <a href="{% static 'docs/fees_be.pdf' %}" class="download-btn-link" style="justify-content:center;">📄 Fee Structure 2026-27 <span style="font-size:14px;">⬇️</span></a>
                                     <a href="{% static 'docs/engineering_checklist.pdf' %}" class="download-btn-link">📥 Engineering Checklist</a>
                                     <a href="{% static 'docs/tsdcem_brochure.pdf' %}" class="download-btn-link">📘 Admission Brochure</a>
                                     <a href="{% static 'docs/notice_be.pdf' %}" class="download-btn-link">📰 Advertisement / Notice</a>
@@ -1111,7 +1500,7 @@
                             <div style="padding: 12px; background: transparent;">
                                 <div style="font-weight:800; margin-bottom:8px; color:#0B3C5D;">Master of Computer Applications</div>
                                 <div style="display:flex; flex-direction:column; gap:8px;">
-                                    <a href="{% static 'docs/fees_mca.pdf' %}" class="download-btn-link" style="justify-content:space-between;">📄 Fee Structure 2026-27 <span style="font-size:14px;">⬇️</span></a>
+                                    <a href="{% static 'docs/fees_mca.pdf' %}" class="download-btn-link" style="justify-content:center;">📄 Fee Structure 2026-27 <span style="font-size:14px;">⬇️</span></a>
                                     <a href="{% static 'docs/mca_checklist.pdf' %}" class="download-btn-link">📥 MCA Checklist</a>
                                     <a href="{% static 'docs/tsdcem_brochure.pdf' %}" class="download-btn-link">📘 Admission Brochure</a>
                                     <a href="{% static 'docs/notice_mca.pdf' %}" class="download-btn-link">📰 Advertisement / Notice</a>
@@ -2097,6 +2486,33 @@ After exams, the Examination Cell oversees answer sheet evaluation, result proce
             if(btn) btn.innerHTML = '☀️';
         }
     });
+// ==========================================
+        // 🍔 LEFT SIDE HAMBURGER MENU / SIDEBAR ENGINE
+        // ==========================================
+        function toggleSideMenu() {
+            document.body.classList.toggle('side-menu-open');
+        }
+        function closeSideMenu() {
+            document.body.classList.remove('side-menu-open');
+        }
+        function sideMenuTab(event, tabId) {
+            // Switch the active tab content
+            switchTab(event, tabId);
+            // Mark the clicked sidebar item as active
+            document.querySelectorAll('.side-menu-item').forEach((item) => {
+                item.classList.remove('active');
+            });
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+            // Close the sidebar after navigating
+            closeSideMenu();
+        }
+        // Close the sidebar when the Escape key is pressed
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSideMenu();
+        });
+
         // Tab Engine
         function switchTab(evt, tabId) {
             let tabcontent = document.getElementsByClassName("tab-content");
