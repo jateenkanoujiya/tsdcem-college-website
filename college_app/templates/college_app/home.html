@@ -749,6 +749,11 @@ backdrop-filter: blur(18px);
         [data-theme="dark"] .tab-content * {
             color: #ffffff !important;
         }
+        /* Ensure contact tab text is readable in dark mode even when inline styles exist */
+        [data-theme="dark"] #contact,
+        [data-theme="dark"] #contact * {
+            color: #E2E8F0 !important;
+        }
         [data-theme="dark"] #reviews .card,
         [data-theme="dark"] #reviews p,
         [data-theme="dark"] #reviews strong,
