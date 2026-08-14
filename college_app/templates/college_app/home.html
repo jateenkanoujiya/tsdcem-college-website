@@ -537,6 +537,14 @@ backdrop-filter: blur(18px);
             border: 1px solid rgba(255,255,255,0.22) !important;
             box-shadow: 0 24px 48px rgba(4, 17, 44, 0.14) !important;
         }
+        /* Career section responsive grid and notes */
+        .career-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .career-note { margin-top: 20px; background: #EEF4FA; border-left: 4px solid #26619C; padding: 14px; border-radius: 8px; font-size: 12.5px; color: #475569; line-height: 1.5; }
+        @media (max-width: 900px) {
+            .career-grid { grid-template-columns: 1fr !important; }
+            .career-note { margin-top: 12px; padding: 12px; }
+        }
+        [data-theme="dark"] .career-note { background: rgba(255,255,255,0.04) !important; color: #E2E8F0 !important; border-left-color: rgba(255,255,255,0.06) !important; }
         #career table {
             background: rgba(255,255,255,0.12) !important;
             border: 1px solid rgba(255,255,255,0.18) !important;
@@ -979,14 +987,13 @@ backdrop-filter: blur(18px);
                 align-items: flex-start;
                 gap: 6px;
             }
-            table {
-                display: block;
-                overflow-x: auto;
-                white-space: nowrap;
-            }
+            .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .table-responsive table { width: 100%; border-collapse: separate; table-layout: auto; }
             th,
             td {
-                white-space: nowrap;
+                white-space: normal !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
             }
             .bullet-list li {
                 font-size: 12px;
@@ -1088,6 +1095,9 @@ backdrop-filter: blur(18px);
         <button class="side-menu-item" data-tab="reviews" onclick="sideMenuTab(event, 'reviews');">
             <span class="side-menu-icon">⭐</span> Student Reviews
         </button>
+        <button class="side-menu-item" data-tab="contact" onclick="sideMenuTab(event, 'contact');">
+            <span class="side-menu-icon">✉️</span> Contact Us
+        </button>
     </nav>
 
     <div class="landing-splash-overlay" id="landingSplash" role="dialog" aria-modal="true" aria-label="Loading logo">
@@ -1138,6 +1148,7 @@ backdrop-filter: blur(18px);
         <button class="h-tab-btn" onclick="switchTab(event, 'events');">College Events</button>
         <button class="h-tab-btn" onclick="switchTab(event, 'career');">Career Guidance</button>
         <button class="h-tab-btn" onclick="switchTab(event, 'reviews');">Student Reviews</button>
+        <button class="h-tab-btn" onclick="switchTab(event, 'contact');">Contact Us</button>
     </nav>
 
     <main class="main-portal-content" id="mainPortalContent">
@@ -1986,10 +1997,7 @@ After exams, the Examination Cell oversees answer sheet evaluation, result proce
                                         <td style="padding: 12px 15px; color: #4A5568; font-size: 12.5px; border: 1px solid rgba(255,255,255,0.14); font-weight: 500;">Electronics & Computer (ECS)</td>
                                         <td style="padding: 12px 15px; color: #2D3748; font-weight: 700; font-size: 12.5px; border: 1px solid rgba(255,255,255,0.14); text-align: center;">83.05%</td>
                                     </tr>
-                                    <tr style="background: rgba(255,255,255,0.10);">
-                                        <td style="padding: 12px 15px; color: #4A5568; font-size: 12.5px; border: 1px solid rgba(255,255,255,0.14); font-weight: 500;">Master of Computer Apps (MCA)</td>
-                                        <td style="padding: 12px 15px; color: #2D3748; font-weight: 700; font-size: 12.5px; border: 1px solid rgba(255,255,255,0.14); text-align: center;">89.67%</td>
-                                    </tr>
+                                    
                                 </tbody>
                             </table>
                         
@@ -2221,13 +2229,13 @@ After exams, the Examination Cell oversees answer sheet evaluation, result proce
                         </div>
                     </div>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+                <div class="career-grid">
                     <div class="card" style="display: flex; flex-direction: column;">
                         <div class="card-title">Career Opportunities</div>
                         <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">
                             A roadmap tracking emerging technological paths and engineering career options:
                         </p>
-                        <div style="flex-grow: 1; overflow-x: auto;">
+                        <div class="table-responsive" style="flex-grow: 1;">
                             <table style="border: 1px solid #E2E8F0; border-radius: 8px; border-collapse: collapse; margin-top: 0; width: 100%;">
                                 <thead>
                                     <tr style="background: #26619C; color: #FFFFFF;">
@@ -2265,7 +2273,7 @@ After exams, the Examination Cell oversees answer sheet evaluation, result proce
                                 </tbody>
                             </table>
                         </div>
-                        <div style="margin-top: 20px; background: #EEF4FA; border-left: 4px solid #26619C; padding: 14px; border-radius: 8px; font-size: 12.5px; color: #475569; line-height: 1.5;">
+                        <div class="career-note">
                             <strong>Placement Prep:</strong> Industry tracks indicate that a cumulative GPA above 7.5 along with 2 core technical projects heavily optimizes campus placement eligibility.
                         </div>
                     </div>
@@ -2288,7 +2296,7 @@ After exams, the Examination Cell oversees answer sheet evaluation, result proce
                                 <strong style="color: #ea580c;">MCA Horizons:</strong> Evolving toward Enterprise SaaS application management, system modernization execution, and large-scale digital transformation leadership.
                             </div>
                         </div>
-                        <div style="margin-top: 20px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; font-size: 12.5px; color: #475569; line-height: 1.5;">
+                        <div class="career-note">
                             <strong>Cross-Disciplinary Trend:</strong> Over 65% of future industry roles require collaborative skills bridging both adaptive software deployment and smart-hardware interaction.
                         </div>
                     </div>
@@ -2384,6 +2392,41 @@ After exams, the Examination Cell oversees answer sheet evaluation, result proce
             </div>
         </div>
 
+        <div id="contact" class="tab-content">
+            <div style="display:flex; flex-direction:column; gap:18px;">
+                <div class="card">
+                    <div class="section-title-bar">Contact Us</div>
+                    <div style="display:grid; grid-template-columns: 480px 1fr; gap:18px; align-items:start;">
+                        <aside style="display:flex; flex-direction:column; gap:12px;">
+                            <div style="border-radius:12px; overflow:hidden; border:1px solid #E2E8F0; min-height:360px;">
+                                <iframe src="https://www.google.com/maps?q=Thakur%20Shree%20DPS%20College%20of%20Engineering%20&output=embed" style="width:100%; height:100%; min-height:360px; border:0; display:block;"></iframe>
+                            </div>
+                            <!-- Contact form removed as requested -->
+                        </aside>
+
+                        <div style="max-width:760px; width:100%;">
+                            <p style="font-size:14px; color:#475569;">Get in touch with {{ college_name }} for admissions, placements or general enquiries. Use the form or visit the campus using the map.</p>
+                            <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; margin-top:12px;">
+                                <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(2,6,23,0.04);">
+                                    <strong style="display:block; margin-bottom:6px;">Phone</strong>
+                                    <div style="color:#26619C; font-weight:700;">{{ contact_info.phone }}</div>
+                                </div>
+                                <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(2,6,23,0.04);">
+                                    <strong style="display:block; margin-bottom:6px;">Email</strong>
+                                    <div style="color:#26619C; font-weight:700;">{{ contact_info.email }}</div>
+                                </div>
+
+                                <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #E2E8F0; box-shadow: 0 6px 18px rgba(2,6,23,0.04); grid-column: span 2;">
+                                    <strong style="display:block; margin-bottom:6px;">Office Hours</strong>
+                                    <div style="color:#475569;">Mon - Fri: 9:00 AM - 5:00 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </main>
     <!-- Entry video modal (hidden by default) -->
     <div class="video-modal-overlay" id="entryVideoModal" role="dialog" aria-hidden="true">
@@ -2428,7 +2471,7 @@ After exams, the Examination Cell oversees answer sheet evaluation, result proce
             <!-- Right Side: Navigation Links -->
             <div style="display: flex; flex-direction: column; gap: 20px; padding-right: 20px;">
                 <a href="#" onclick="switchTab(event, 'admission'); window.scrollTo(0,0);" style="color: #1e293b; text-decoration: none; font-size: 15px; transition: color 0.2s;" onmouseenter="this.style.color='#FF6600'" onmouseleave="this.style.color='#1e293b'">Home</a>
-                <a href="#" onclick="window.scrollTo(0, document.body.scrollHeight);" style="color: #1e293b; text-decoration: none; font-size: 15px; transition: color 0.2s;" onmouseenter="this.style.color='#FF6600'" onmouseleave="this.style.color='#1e293b'">Contact Us</a>
+                <a href="#" onclick="switchTab(event, 'contact'); window.scrollTo(0,0);" style="color: #1e293b; text-decoration: none; font-size: 15px; transition: color 0.2s;" onmouseenter="this.style.color='#FF6600'" onmouseleave="this.style.color='#1e293b'">Contact Us</a>
                 <a href="https://www.aicte-india.org/" target="_blank" style="color: #1e293b; text-decoration: none; font-size: 15px; transition: color 0.2s;" onmouseenter="this.style.color='#FF6600'" onmouseleave="this.style.color='#1e293b'">AICTE</a>
                 <a href="https://dte.maharashtra.gov.in/" target="_blank" style="color: #1e293b; text-decoration: none; font-size: 15px; transition: color 0.2s;" onmouseenter="this.style.color='#FF6600'" onmouseleave="this.style.color='#1e293b'">DTE</a>
                 <a href="https://mu.ac.in/" target="_blank" style="color: #1e293b; text-decoration: none; font-size: 15px; transition: color 0.2s;" onmouseenter="this.style.color='#FF6600'" onmouseleave="this.style.color='#1e293b'">Mumbai University</a>
@@ -2783,6 +2826,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
     </script>
+    <!-- contact form and toast removed -->
     <button id="themeToggleBtn" onclick="toggleTheme()" style="position: fixed; bottom: 25px; left: 25px; width: 60px; height: 60px; border-radius: 50%; background: #0B3C5D; color: #FFFFFF; border: none; cursor: pointer; z-index: 9999;">🌙</button>
 </body>
 </html>

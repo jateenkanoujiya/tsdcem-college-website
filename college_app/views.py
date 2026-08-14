@@ -177,3 +177,6 @@ def download_fees(request):
     if not file_path or not os.path.exists(file_path):
         raise Http404("Fees file not found")
     return FileResponse(open(file_path, 'rb'), as_attachment=True, filename='fees.png')
+
+
+# contact view removed; contact content moved into `website_home` template
